@@ -1,6 +1,9 @@
 
 import './Team.css';
 import TeamAccordion, { TeamAvatar } from '../components/TeamAccordion.jsx';
+import PageHeader from '../components/PageHeader.jsx';
+import Reveal from '../components/Reveal.jsx';
+import SectionHeading from '../components/SectionHeading.jsx';
 
 const patrons = [
   {
@@ -84,106 +87,97 @@ function MemberCard({ member, variant }) {
   );
 }
 
-function SectionHeading({ eyebrow, title, description }) {
-  return (
-    <div className="section-heading">
-      <p className="eyebrow">
-        {eyebrow}
-      </p>
-
-      <h2>{title}</h2>
-
-      <p className="section-description">
-        {description}
-      </p>
-    </div>
-  );
-}
-
 export default function Team() {
   return (
-    <main className="team-page">
-      <section className="page-header">
-        <div className="page-header-inner">
-          <p className="eyebrow">
-            Air University Computing &amp; Innovation Society
-          </p>
-
-          <h1>
-            Our <em>Team.</em>
-          </h1>
-
-          <p className="page-description">
-            Meet the people driving innovation, collaboration
-            and excellence at AUCIS.
-          </p>
-        </div>
-      </section>
-
+    <div className="team-page">
+      <PageHeader
+        eyebrow="Air University Computing & Innovation Society"
+        title="Our"
+        accent="Team."
+        intro="Meet the people driving innovation, collaboration and excellence at AUCIS."
+        robot={null}
+      />
       <div className="team-container">
         <section className="members-section patron-section">
-          <SectionHeading
-            eyebrow="SOCIETY PATRONS"
-            title="Our Patrons"
-            description="The guidance and mentorship behind AUCIS."
-          />
+          <Reveal>
+            <SectionHeading
+              eyebrow="Society patrons"
+              title="Our Patrons"
+              description="The guidance and mentorship behind AUCIS."
+              index={1}
+            />
+          </Reveal>
 
-          <div className="patron-grid">
-            {patrons.map((member) => (
-              <MemberCard
-                key={member.name}
-                member={member}
-                variant="patron"
-              />
-            ))}
-          </div>
+          <Reveal delay={80}>
+            <div className="patron-grid">
+              {patrons.map((member) => (
+                <MemberCard
+                  key={member.name}
+                  member={member}
+                  variant="patron"
+                />
+              ))}
+            </div>
+          </Reveal>
         </section>
 
         <section className="members-section">
-          <SectionHeading
-            eyebrow="SOCIETY LEADERSHIP"
-            title="Core Team"
-            description="The leadership guiding the vision and direction of AUCIS."
-          />
+          <Reveal>
+            <SectionHeading
+              eyebrow="Society leadership"
+              title="Core Team"
+              description="The leadership guiding the vision and direction of AUCIS."
+              index={2}
+            />
+          </Reveal>
 
           <div className="supervisor-section">
-            <MemberCard
-              member={president}
-              variant="supervisor"
-            />
+            <Reveal>
+              <MemberCard
+                member={president}
+                variant="supervisor"
+              />
+            </Reveal>
           </div>
 
           <div className="executive-grid">
             {vicePresidents.map((member) => (
-              <MemberCard
-                key={member.name}
-                member={member}
-                variant="executive"
-              />
+              <Reveal key={member.name}>
+                <MemberCard
+                  member={member}
+                  variant="executive"
+                />
+              </Reveal>
             ))}
           </div>
 
           <div className="leadership-grid">
             {generalSecretaries.map((member) => (
-              <MemberCard
-                key={member.name}
-                member={member}
-                variant="leadership"
-              />
+              <Reveal key={member.name}>
+                <MemberCard
+                  member={member}
+                  variant="leadership"
+                />
+              </Reveal>
             ))}
           </div>
         </section>
 
         <section className="members-section">
-          <SectionHeading
-            eyebrow="OUR DEPARTMENTS"
-            title="Our Teams"
-            description="Select a team to meet its leads, co-leads and members."
-          />
+          <Reveal>
+            <SectionHeading
+              eyebrow="Our departments"
+              title="Our Teams"
+              description="Select a team to meet its leads, co-leads and members."
+              index={3}
+            />
+          </Reveal>
 
-          <TeamAccordion />
+          <Reveal delay={80}>
+            <TeamAccordion />
+          </Reveal>
         </section>
       </div>
-    </main>
+    </div>
   );
 }

@@ -100,9 +100,12 @@
 
   /* Cards and surfaces */
   .surface {
-    @apply rounded-2xl border backdrop-blur-sm;
+    @apply relative overflow-hidden rounded-[22px] border backdrop-blur-sm;
     background-color: rgb(var(--c-navy));
+    background-image:
+      radial-gradient(420px 180px at 0 0, rgba(var(--c-sand) / 0.08), transparent 72%);
     border-color: #dce4ef;
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.06);
   }
 
   .surface-hover {
@@ -111,7 +114,74 @@
 
   .surface-hover:hover {
     border-color: rgb(var(--c-sand) / 0.5);
-    transform: translateY(-3px);
+    transform: translateY(-5px);
+    box-shadow: 0 18px 38px rgba(15, 23, 42, 0.1), 0 0 0 1px rgb(var(--c-sand) / 0.08);
+  }
+
+  [data-theme='dark'] .surface {
+    border-color: rgba(255, 255, 255, 0.07);
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.28);
+  }
+
+  [data-theme='dark'] .surface-hover:hover {
+    border-color: rgb(var(--c-sand) / 0.42);
+    box-shadow: 0 22px 44px rgba(0, 0, 0, 0.38), 0 0 0 1px rgb(var(--c-sand) / 0.08);
+  }
+
+  /* Shared centered section heading used across the hybrid design system */
+  .section-heading-modern {
+    margin-bottom: 34px;
+  }
+
+  .section-heading-modern--center {
+    text-align: center;
+  }
+
+  .section-heading-modern--left {
+    text-align: left;
+  }
+
+  .section-heading-modern__eyebrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    color: rgb(var(--c-sand));
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+  }
+
+  .section-heading-modern--left .section-heading-modern__eyebrow {
+    justify-content: flex-start;
+  }
+
+  .section-heading-modern__index {
+    display: inline-grid;
+    width: 34px;
+    height: 34px;
+    place-items: center;
+    border: 1px solid rgb(var(--c-sand) / 0.28);
+    border-radius: 50%;
+    background: rgb(var(--c-sand) / 0.08);
+    font-size: 10px;
+  }
+
+  .section-heading-modern h2 {
+    margin-top: 14px;
+    font-size: clamp(28px, 4vw, 36px);
+  }
+
+  .section-heading-modern p {
+    margin: 10px auto 0;
+    max-width: 620px;
+    color: rgb(var(--c-steel));
+    font-size: 15px;
+  }
+
+  .section-heading-modern--left p {
+    margin-left: 0;
   }
 
   /* Buttons */
