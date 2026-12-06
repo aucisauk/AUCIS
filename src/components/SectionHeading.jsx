@@ -4,11 +4,18 @@ export default function SectionHeading({
   description,
   align = 'center',
   index,
+  compact = false,
 }) {
+  const classes = [
+    'section-heading-modern',
+    `section-heading-modern--${align}`,
+    compact ? 'section-heading-modern--compact' : '',
+  ]
+    .filter(Boolean)
+    .join(' ')
+
   return (
-    <div
-      className={`section-heading-modern section-heading-modern--${align}`}
-    >
+    <div className={classes}>
       <div className="section-heading-modern__eyebrow">
         {index && (
           <span className="section-heading-modern__index">

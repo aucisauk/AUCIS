@@ -2,6 +2,7 @@ import { useState } from 'react'
 import PageHeader from '../components/PageHeader.jsx'
 import Reveal from '../components/Reveal.jsx'
 import Icon from '../components/Icon.jsx'
+import SectionHeading from '../components/SectionHeading.jsx'
 import { postJson } from '../lib/api.js'
 import { site } from '../data/site.js'
 
@@ -53,6 +54,15 @@ export default function Contact() {
       </div>
 
       <section className="container-page py-16">
+        <Reveal>
+          <SectionHeading
+            eyebrow="Get in touch"
+            title="Start a conversation"
+            description="For memberships, events, partnerships, or general questions, the AUCIS team is here to help."
+            index={1}
+          />
+        </Reveal>
+
         <div className="grid gap-10 lg:grid-cols-[0.88fr_1.12fr] lg:items-start">
           {/* Left Column: Society Overview & Official Channels */}
           <div className="space-y-5">

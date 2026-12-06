@@ -5,6 +5,7 @@ import FlyingRobot from '../components/FlyingRobot.jsx'
 import Icon from '../components/Icon.jsx'
 import JoinFormOverlay from '../components/JoinFormOverlay.jsx'
 import Reveal from '../components/Reveal.jsx'
+import SectionHeading from '../components/SectionHeading.jsx'
 import { JOIN_SEQUENCE } from '../lib/joinSequence.js'
 import { pillars, site, upcomingEvents } from '../data/site.js'
 
@@ -107,9 +108,9 @@ export default function Home() {
       )}
 
       {/* Hero */}
-<section className="relative overflow-hidden bg-ink">
-        <div className="container-page relative pb-24 pt-40 sm:pt-44 md:pt-16 lg:pb-28 lg:pt-20">
-          <div>
+<section className="home-hero relative overflow-hidden">
+        <div className="container-page home-hero__inner relative pb-16 pt-28 sm:pt-32 md:pt-16 lg:pb-20 lg:pt-20">
+          <div className="home-hero__content">
             <Reveal>
               <span className="eyebrow">
                 <span className="h-px w-8 bg-sand/50" />
@@ -192,13 +193,12 @@ export default function Home() {
       {/* Society stats */}
       <section className="container-page py-20">
         <Reveal>
-          <div className="mb-8 text-center">
-            <span className="eyebrow justify-center">
-              <span className="h-px w-8 bg-sand/50" />
-              By the numbers
-            </span>
-            <h2 className="mt-5 text-3xl sm:text-4xl">A growing community of builders</h2>
-          </div>
+          <SectionHeading
+            eyebrow="By the numbers"
+            title="A growing community of builders"
+            description="A snapshot of what students build together at AUCIS."
+            index={1}
+          />
         </Reveal>
 
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
@@ -221,13 +221,13 @@ export default function Home() {
       <section className="container-page robot-left py-20">
         <Reveal>
           <div className="flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <span className="eyebrow">
-                <span className="h-px w-8 bg-sand/50" />
-                Upcoming
-              </span>
-              <h2 className="mt-5 text-3xl sm:text-4xl">Next on the calendar</h2>
-            </div>
+            <SectionHeading
+              eyebrow="Upcoming"
+              title="Next on the calendar"
+              description="Workshops and opportunities to build together."
+              align="left"
+              index={2}
+            />
             <Link
               to="/events"
               className="group inline-flex items-center gap-2 text-[13px] text-cream/60 transition hover:text-cream"
@@ -314,7 +314,13 @@ export default function Home() {
       {/* Quick links */}
       <section className="container-page pb-24">
         <Reveal>
-          <h2 className="text-3xl sm:text-4xl">Find your way around</h2>
+          <SectionHeading
+            eyebrow="Explore AUCIS"
+            title="Find your way around"
+            description="Discover the people, programmes, and opportunities behind the society."
+            align="left"
+            index={3}
+          />
         </Reveal>
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {quickLinks.map((link, i) => (

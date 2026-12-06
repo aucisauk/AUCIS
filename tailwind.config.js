@@ -11,6 +11,7 @@ export default {
         steel: 'rgb(var(--c-steel) / <alpha-value>)',
         sage: 'rgb(var(--c-sage) / <alpha-value>)',
         sand: 'rgb(var(--c-sand) / <alpha-value>)',
+        accent: 'rgb(var(--c-accent) / <alpha-value>)',
         cream: 'rgb(var(--c-cream) / <alpha-value>)',
       },
       fontFamily: {

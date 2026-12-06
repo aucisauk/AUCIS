@@ -2,6 +2,7 @@
 import PageHeader from '../components/PageHeader.jsx'
 import Reveal from '../components/Reveal.jsx'
 import Icon from '../components/Icon.jsx'
+import SectionHeading from '../components/SectionHeading.jsx'
 import { objectives, pillars } from '../data/site.js'
 
 const blocks = [
@@ -28,33 +29,44 @@ export default function About() {
       />
 
       {/* Mission / Vision */}
-      <section className="container-page grid gap-4 py-16 md:grid-cols-2">
-        {blocks.map((block, i) => (
-          <Reveal key={block.label} delay={i * 100}>
-            <div className="surface surface-hover h-full p-8">
-              <span className="grid h-11 w-11 place-items-center rounded-full border border-cream/10 bg-white/[0.03] text-sand/80">
-                <Icon name={block.icon} size={18} />
-              </span>
-              <h2 className="mt-6 text-2xl">{block.label}</h2>
-              <p className="mt-3 text-base leading-relaxed text-cream/55">
-                {block.text}
-              </p>
-            </div>
-          </Reveal>
-        ))}
+      <section className="container-page py-16">
+        <Reveal>
+          <SectionHeading
+            eyebrow="Our foundation"
+            title="A community with purpose"
+            description="A clear mission and ambitious vision shape every AUCIS initiative."
+            index={1}
+          />
+        </Reveal>
+
+        <div className="grid gap-4 md:grid-cols-2">
+          {blocks.map((block, i) => (
+            <Reveal key={block.label} delay={i * 100}>
+              <div className="surface surface-hover h-full p-8">
+                <span className="grid h-11 w-11 place-items-center rounded-full border border-cream/10 bg-white/[0.03] text-sand/80">
+                  <Icon name={block.icon} size={18} />
+                </span>
+                <h2 className="mt-6 text-2xl">{block.label}</h2>
+                <p className="mt-3 text-base leading-relaxed text-cream/55">
+                  {block.text}
+                </p>
+              </div>
+            </Reveal>
+          ))}
+        </div>
       </section>
 
       {/* Objectives */}
       <section className="relative border-y border-cream/5 bg-navy/25 py-20">
         <div className="container-page grid gap-12 md:grid-cols-[0.8fr_1.2fr]">
           <Reveal>
-            <span className="eyebrow">
-              <span className="h-px w-8 bg-sand/50" />
-              Objectives
-            </span>
-            <h2 className="mt-5 text-3xl leading-tight sm:text-4xl">
-              What we set out to <span className="italic text-sand/90">do</span>.
-            </h2>
+            <SectionHeading
+              eyebrow="Our focus"
+              title={<>What we set out to <span className="italic text-accent">do</span>.</>}
+              description="The principles that turn our purpose into practical work."
+              align="left"
+              index={2}
+            />
           </Reveal>
 
           <ul className="space-y-1">
@@ -77,13 +89,13 @@ export default function About() {
       {/* What AUCIS does */}
       <section className="container-page py-20">
         <Reveal>
-          <span className="eyebrow">
-            <span className="h-px w-8 bg-sand/50" />
-            What we do
-          </span>
-          <h2 className="mt-5 max-w-2xl text-3xl leading-tight sm:text-4xl">
-            Four things happen every semester.
-          </h2>
+          <SectionHeading
+            eyebrow="What we do"
+            title="Four ways to put ideas into practice"
+            description="From learning a new skill to sharing a finished project, there is a way to take part."
+            align="left"
+            index={3}
+          />
         </Reveal>
 
         <div className="mt-10 grid gap-4 sm:grid-cols-2">

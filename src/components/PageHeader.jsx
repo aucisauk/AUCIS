@@ -12,10 +12,9 @@ export default function PageHeader({ eyebrow, title, accent, intro, robot = 'hov
   const hovering = robot === 'hover'
 
   return (
-    <section className="relative overflow-hidden border-b border-cream/5">
-  
-      <div className="container-page relative py-20 sm:py-24">
-        <div className={hovering ? 'md:grid md:grid-cols-[1fr_auto] md:items-start md:gap-10' : ''}>
+    <section className="page-intro relative overflow-hidden border-b">
+      <div className="container-page page-intro__content relative py-14 sm:py-16">
+        <div className={hovering ? 'grid w-full gap-8 md:grid-cols-[1fr_auto] md:items-center md:gap-10' : 'w-full'}>
           <div>
             <Reveal>
               <span className="eyebrow">
@@ -24,7 +23,7 @@ export default function PageHeader({ eyebrow, title, accent, intro, robot = 'hov
               </span>
             </Reveal>
             <Reveal delay={80}>
-              <h1 className="mt-6 max-w-3xl text-4xl leading-[1.08] sm:text-6xl">
+              <h1 className="mt-6 leading-[1.08]">
                 {title}{' '}
                 {accent && (
                   <span

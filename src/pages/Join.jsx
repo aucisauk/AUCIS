@@ -3,6 +3,7 @@ import { useState } from 'react'
 import PageHeader from '../components/PageHeader.jsx'
 import Reveal from '../components/Reveal.jsx'
 import Icon from '../components/Icon.jsx'
+import SectionHeading from '../components/SectionHeading.jsx'
 import { codeOfConduct, interests, memberBenefits } from '../data/site.js'
 
 const eligibility = [
@@ -186,11 +187,12 @@ export default function Join() {
       {/* Who can join */}
       <section className="container-page py-16">
         <Reveal>
-          <span className="eyebrow">
-            <span className="h-px w-8 bg-sand/50" />
-            Who can join
-          </span>
-          <h2 className="mt-5 text-3xl sm:text-4xl">Almost certainly you.</h2>
+          <SectionHeading
+            eyebrow="Membership"
+            title="There is a place for you."
+            description="AUCIS welcomes curious students from every discipline and experience level."
+            index={1}
+          />
         </Reveal>
 
         <div className="mt-8 grid gap-4 sm:grid-cols-2">
@@ -214,13 +216,13 @@ export default function Join() {
       <section className="relative border-y border-cream/5 bg-navy/25 py-18">
         <div className="container-page grid gap-12 py-6 md:grid-cols-2">
           <Reveal>
-            <span className="eyebrow">
-              <span className="h-px w-8 bg-sand/50" />
-              Member benefits
-            </span>
-            <h2 className="mt-5 text-2xl sm:text-3xl">
-              What you get out of it
-            </h2>
+            <SectionHeading
+              eyebrow="Member benefits"
+              title="What you get out of it"
+              align="left"
+              index={2}
+              compact
+            />
             <ul className="mt-6 space-y-3">
               {memberBenefits.map((benefit) => (
                 <li
@@ -239,13 +241,13 @@ export default function Join() {
           </Reveal>
 
           <Reveal delay={120}>
-            <span className="eyebrow">
-              <span className="h-px w-8 bg-sand/50" />
-              Code of conduct
-            </span>
-            <h2 className="mt-5 text-2xl sm:text-3xl">
-              How we work together
-            </h2>
+            <SectionHeading
+              eyebrow="Code of conduct"
+              title="How we work together"
+              align="left"
+              index={3}
+              compact
+            />
             <ul className="mt-6 space-y-3">
               {codeOfConduct.map((rule) => (
                 <li
@@ -269,16 +271,13 @@ export default function Join() {
       <section className="container-page py-16">
         <div className="grid gap-10 lg:grid-cols-[0.75fr_1.25fr] lg:items-start">
           <Reveal>
-            <span className="eyebrow">
-              <span className="h-px w-8 bg-sand/50" />
-              Application
-            </span>
-            <h2 className="mt-5 text-3xl leading-tight sm:text-4xl">
-              Your <span className="italic text-sand/90">application</span>.
-            </h2>
-            <p className="mt-4 text-sm leading-relaxed text-cream/50">
-              It takes two minutes. We read every application and reply to each one.
-            </p>
+            <SectionHeading
+              eyebrow="Application"
+              title={<>Your <span className="italic text-accent">application</span>.</>}
+              description="It takes two minutes. We read every application and reply to each one."
+              align="left"
+              index={4}
+            />
           </Reveal>
 
           <Reveal delay={120}>

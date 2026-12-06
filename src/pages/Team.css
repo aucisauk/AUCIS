@@ -3,41 +3,32 @@
    ===================================================== */
 
 .team-page {
-    --bg: #ffffff;
-    --surface: #f7f9fc;
-    --surface-2: #edf3fc;
-    --border: #dce4ef;
+    --bg: rgb(var(--c-ink));
+    --surface: rgb(var(--c-navy));
+    --surface-2: rgb(var(--c-depth));
+    --border: rgb(var(--c-sand) / 0.18);
 
-    --text: #17283f;
-    --text-strong: #0f172a;
-    --muted: #64748b;
-    --muted-2: #475569;
+    --text: rgb(var(--c-cream));
+    --text-strong: rgb(var(--c-title));
+    --muted: rgb(var(--c-steel));
+    --muted-2: rgb(var(--c-cream) / 0.76);
 
-    --blue: #0756c9;
-    --blue-rgb: 7, 86, 201;
-    --green: #0756c9;
-    --green-rgb: 7, 86, 201;
-    --gold: #0756c9;
-    --gold-rgb: 7, 86, 201;
+    --blue: rgb(var(--c-sand));
+    --blue-rgb: var(--c-sand-rgb);
+    --green: rgb(var(--c-sage));
+    --green-rgb: var(--c-sage-rgb);
+    --gold: rgb(var(--c-accent));
+    --gold-rgb: var(--c-accent-rgb);
 
     --header-bg:
-    radial-gradient(
-        700px 300px at 85% 0,
-        rgba(7, 86, 201, 0.06),
-        transparent 70%
-    ),
-    linear-gradient(
-        100deg,
-        #ffffff 0%,
-        #f7f9fc 55%,
-        #edf3fc 100%
-    );
+        radial-gradient(700px 300px at 85% 0, rgb(var(--c-sand) / 0.1), transparent 70%),
+        linear-gradient(100deg, rgb(var(--c-ink)), rgb(var(--c-navy)) 55%, rgb(var(--c-depth)));
 
---header-border: #dce4ef;
---header-eyebrow: #0756c9;
---header-title: #17283f;
---header-em: #0756c9;
---header-desc: #475569;
+    --header-border: rgb(var(--c-sand) / 0.18);
+    --header-eyebrow: rgb(var(--c-sand));
+    --header-title: rgb(var(--c-title));
+    --header-em: rgb(var(--c-accent));
+    --header-desc: rgb(var(--c-steel));
 
     --card-shadow:
         0 1px 0 rgba(255, 255, 255, 0.8) inset,
@@ -47,7 +38,7 @@
         0 20px 40px rgba(15, 23, 42, 0.1),
         0 0 0 1px rgba(var(--tone-rgb), 0.18),
         0 10px 28px rgba(var(--tone-rgb), 0.12);
-    --avatar-bg: #e2e8f0;
+    --avatar-bg: rgb(var(--c-depth));
     --avatar-shadow:
         0 0 0 6px rgba(var(--tone-rgb), 0.12),
         0 0 0 7px rgba(var(--tone-rgb), 0.22),
@@ -64,13 +55,13 @@
         0 1px 0 rgba(255, 255, 255, 0.9) inset,
         0 16px 36px rgba(15, 23, 42, 0.1),
         0 10px 30px rgba(var(--tone-rgb), 0.1);
-    --panel-divider: #dce4ef;
-    --member-chip-bg: rgba(255, 255, 255, 0.72);
-    --member-chip-border: #dce4ef;
+    --panel-divider: rgb(var(--c-sand) / 0.16);
+    --member-chip-bg: rgb(var(--c-ink) / 0.68);
+    --member-chip-border: rgb(var(--c-sand) / 0.16);
 
     /* hierarchy connector lines */
-    --line: rgba(23, 107, 69, 0.48);
-    --line-glow: rgba(23, 107, 69, 0.22);
+    --line: rgb(var(--c-sand) / 0.48);
+    --line-glow: rgb(var(--c-sand) / 0.22);
     --gap-v: 28px; /* vertical length of each connector */
 
     --radius: 22px;
@@ -79,94 +70,11 @@
     font-family: var(--font);
     color: var(--text);
     background:
-        radial-gradient(900px 400px at 50% -140px, rgba(7, 86, 201, 0.08), transparent 70%),
-        radial-gradient(600px 400px at 100% 40%, rgba(23, 107, 69, 0.05), transparent 70%),
-        radial-gradient(600px 400px at 0% 70%, rgba(183, 121, 31, 0.05), transparent 70%);
+        radial-gradient(900px 400px at 50% -140px, rgb(var(--c-sand) / 0.1), transparent 70%),
+        radial-gradient(600px 400px at 100% 40%, rgb(var(--c-accent) / 0.06), transparent 70%);
     background-repeat: no-repeat;
     -webkit-font-smoothing: antialiased;
     line-height: 1.5;
-}
-
-
-[data-theme='dark'] .team-page {
-    --bg: #0f172a;
-    --surface: #111c30;
-    --surface-2: #0e1525;
-    --border: #26344a;
-
-    --text: #e8ecf3;
-    --text-strong: #f5f7fb;
-    --muted: #8b97ab;
-    --muted-2: #a9b3c4;
-
-    --blue: #3b82f6;
-    --blue-rgb: 59, 130, 246;
-
-
-    --header-bg:
-        radial-gradient(
-            700px 300px at 85% 0,
-            rgba(59, 130, 246, 0.08),
-            transparent 70%
-        ),
-        linear-gradient(
-            100deg,
-            #0f172a 0%,
-            #111c30 55%,
-            #162238 100%
-        );
-
-    --header-border: rgba(255, 255, 255, 0.06);
-    --header-eyebrow: #60a5fa;
-    --header-title: #f5f7fb;
-    --header-em: #93a8c7;
-    --header-desc: #94a3b8;
-
-    --card-shadow:
-        0 1px 0 rgba(255, 255, 255, 0.06) inset,
-        0 14px 30px rgba(0, 0, 0, 0.35);
-
-    --card-hover-shadow:
-        0 1px 0 rgba(255, 255, 255, 0.08) inset,
-        0 24px 48px rgba(0, 0, 0, 0.5),
-        0 0 0 1px rgba(var(--tone-rgb), 0.18),
-        0 12px 40px rgba(var(--tone-rgb), 0.2);
-
-    --avatar-bg: #263449;
-
-    --avatar-shadow:
-        0 0 0 6px rgba(var(--tone-rgb), 0.12),
-        0 0 0 7px rgba(var(--tone-rgb), 0.22),
-        0 12px 24px rgba(0, 0, 0, 0.45);
-
-    --patron-avatar-shadow:
-        0 0 0 8px rgba(var(--tone-rgb), 0.14),
-        0 0 0 9px rgba(var(--tone-rgb), 0.28),
-        0 18px 36px rgba(0, 0, 0, 0.55);
-
-    --accordion-shadow:
-        0 1px 0 rgba(255, 255, 255, 0.06) inset,
-        0 10px 24px rgba(0, 0, 0, 0.3);
-
-    --accordion-open-shadow:
-        0 1px 0 rgba(255, 255, 255, 0.08) inset,
-        0 18px 44px rgba(0, 0, 0, 0.45),
-        0 10px 40px rgba(var(--tone-rgb), 0.12);
-
-    --panel-divider: rgba(255, 255, 255, 0.06);
-    --member-chip-bg: rgba(255, 255, 255, 0.025);
-    --member-chip-border: rgba(255, 255, 255, 0.07);
-
-    --line: rgba(59, 130, 246, 0.45);
-    --line-glow: rgba(59, 130, 246, 0.2);
-
-    background:
-        radial-gradient(
-            900px 400px at 50% -140px,
-            rgba(59, 130, 246, 0.12),
-            transparent 70%
-        ),
-        #0f172a;
 }
 
 
@@ -185,117 +93,17 @@
     padding: 48px 0 88px;
 }
 
-/* ================= PAGE HEADER BANNER ================= */
-
-.team-page .page-header {
-    width: 100%;
-    padding: 52px 0 44px;
-    background: var(--header-bg);
-    border-top: 1px solid var(--header-border);
-    border-bottom: 1px solid var(--header-border);
-}
-
-.team-page .page-header-inner {
-    width: 92%;
-    max-width: 1180px;
-    margin: 0 auto;
-}
-
-.team-page .eyebrow {
-    display: block;
-    color: var(--blue);
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-}
-
-/* Eyebrow with a leading line */
-.team-page .page-header .eyebrow {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    margin-bottom: 14px;
-    color: var(--header-eyebrow);
-    font-size: 11px;
-    letter-spacing: 0.28em;
-}
-
-.team-page .page-header .eyebrow::before {
-    content: "";
-    width: 32px;
-    height: 1px;
-    background: var(--header-eyebrow);
-    opacity: 0.7;
-}
-
-.team-page .page-header h1 {
-    font-family: "Archivo", var(--font);
-    font-size: clamp(34px, 5vw, 52px);
-    font-weight: 900;
-    line-height: 1.05;
-    letter-spacing: -0.02em;
-    color: var(--header-title);
-    margin-bottom: 12px;
-}
-
-.team-page .page-header h1 em {
-    font-style: italic;
-    color: var(--header-em);
-}
-
-.team-page .page-description {
-    max-width: 640px;
-    color: var(--header-desc);
-    font-size: 15px;
-    line-height: 1.6;
-}
-
 /* ================= SECTIONS ================= */
 
 .team-page .members-section + .members-section {
     margin-top: 96px;
 }
 
-.team-page .section-heading {
-    text-align: center;
-    margin-bottom: 34px;
+.team-page .section-heading-modern h2 {
+    margin-top: 14px;
 }
 
-/* Eyebrow flanked by fading lines */
-.team-page .section-heading .eyebrow {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 16px;
-    margin-bottom: 12px;
-}
-
-.team-page .section-heading .eyebrow::before,
-.team-page .section-heading .eyebrow::after {
-    content: "";
-    width: 48px;
-    height: 1px;
-}
-
-.team-page .section-heading .eyebrow::before {
-    background: linear-gradient(90deg, transparent, var(--blue));
-}
-
-.team-page .section-heading .eyebrow::after {
-    background: linear-gradient(270deg, transparent, var(--blue));
-}
-
-.team-page .section-heading h2 {
-    font-size: 34px;
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    color: var(--text-strong);
-}
-
-.team-page .section-description {
-    color: var(--muted);
-    font-size: 15px;
+.team-page .section-heading-modern p {
     margin-top: 10px;
 }
 
