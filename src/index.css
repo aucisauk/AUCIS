@@ -1,4 +1,3 @@
-
 @import url('https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,900;1,900&family=Archivo+Black&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300&family=Inter:wght@300;400;500;600;700;800&display=swap');
 
 @tailwind base;
@@ -6,7 +5,7 @@
 @tailwind utilities;
 
 /* =========================================================
-   AUCIS — GLOBAL THEME SYSTEM
+   AUCIS — GLOBAL THEME SYSTEM (BLUE PALETTE)
    Light mode is the default.
    Dark mode is activated through data-theme="dark".
    ========================================================= */
@@ -15,37 +14,37 @@
   :root {
     color-scheme: light;
 
-    /* Light palette */
-    --c-ink: 248 250 248;
-    --c-navy: 239 244 241;
-    --c-depth: 222 233 228;
-    --c-steel: 91 108 104;
-    --c-sage: 44 131 103;
-    --c-sage-rgb: 44, 131, 103;
-    --c-sand: 15 118 110;
-    --c-sand-rgb: 15, 118, 110;
-    --c-accent: 190 112 72;
-    --c-accent-rgb: 190, 112, 72;
-    --c-cream: 27 47 44;
-    --c-title: 19 43 40;
+    /* Light blue palette */
+    --c-ink: 246 249 254;
+    --c-navy: 235 242 252;
+    --c-depth: 214 227 246;
+    --c-steel: 82 104 134;
+    --c-sage: 37 99 235;
+    --c-sage-rgb: 37, 99, 235;
+    --c-sand: 29 78 216;
+    --c-sand-rgb: 29, 78, 216;
+    --c-accent: 59 130 246;
+    --c-accent-rgb: 59, 130, 246;
+    --c-cream: 23 42 69;
+    --c-title: 15 31 56;
   }
 
-  /* Dark palette */
+  /* Dark blue palette */
   [data-theme='dark'] {
     color-scheme: dark;
 
-    --c-ink: 10 22 25;
-    --c-navy: 17 34 38;
-    --c-depth: 26 49 51;
-    --c-steel: 153 174 170;
-    --c-sage: 91 171 132;
-    --c-sage-rgb: 91, 171, 132;
-    --c-sand: 71 190 174;
-    --c-sand-rgb: 71, 190, 174;
-    --c-accent: 224 155 108;
-    --c-accent-rgb: 224, 155, 108;
-    --c-cream: 231 241 238;
-    --c-title: 244 248 246;
+    --c-ink: 9 18 34;
+    --c-navy: 15 28 50;
+    --c-depth: 23 42 74;
+    --c-steel: 148 172 204;
+    --c-sage: 59 130 246;
+    --c-sage-rgb: 59, 130, 246;
+    --c-sand: 96 165 250;
+    --c-sand-rgb: 96, 165, 250;
+    --c-accent: 56 189 248;
+    --c-accent-rgb: 56, 189, 248;
+    --c-cream: 226 236 249;
+    --c-title: 241 246 254;
   }
 
   html {
@@ -127,13 +126,13 @@
   }
 
   [data-theme='dark'] .surface {
-    border-color: rgba(255, 255, 255, 0.07);
-    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.28);
+    border-color: rgba(147, 197, 253, 0.12);
+    box-shadow: 0 14px 34px rgba(3, 10, 24, 0.42);
   }
 
   [data-theme='dark'] .surface-hover:hover {
-    border-color: rgb(var(--c-sand) / 0.42);
-    box-shadow: 0 22px 44px rgba(0, 0, 0, 0.38), 0 0 0 1px rgb(var(--c-sand) / 0.08);
+    border-color: rgb(var(--c-sand) / 0.45);
+    box-shadow: 0 22px 44px rgba(3, 10, 24, 0.52), 0 0 0 1px rgb(var(--c-sand) / 0.12);
   }
 
   /* Buttons */
@@ -144,28 +143,28 @@
   .btn-primary {
     @apply btn text-white;
     background-color: rgb(var(--c-sand));
-    box-shadow: 0 5px 15px rgb(var(--c-sand) / 0.2);
+    box-shadow: 0 5px 15px rgb(var(--c-sand) / 0.22);
   }
 
   .btn-primary:hover {
     background-color: rgb(var(--c-sand) / 0.88);
     transform: translateY(-2px);
-    box-shadow: 0 9px 22px rgb(var(--c-sand) / 0.28);
+    box-shadow: 0 9px 22px rgb(var(--c-sand) / 0.3);
   }
 
   [data-theme='dark'] .btn-primary {
-    background-color: rgb(var(--c-sand));
+    background-color: rgb(var(--c-sage));
     color: #ffffff;
   }
 
   [data-theme='dark'] .btn-primary:hover {
-    background-color: rgb(var(--c-sand) / 0.88);
+    background-color: rgb(var(--c-sand));
   }
 
   .btn-ghost {
     @apply btn border;
     color: rgb(var(--c-cream));
-    border-color: rgb(var(--c-sand) / 0.2);
+    border-color: rgb(var(--c-sand) / 0.22);
     background-color: transparent;
   }
 
@@ -175,11 +174,11 @@
   }
 
   [data-theme='dark'] .btn-ghost {
-    border-color: rgba(255, 255, 255, 0.15);
+    border-color: rgba(147, 197, 253, 0.2);
   }
 
   [data-theme='dark'] .btn-ghost:hover {
-    background-color: rgba(255, 255, 255, 0.06);
+    background-color: rgba(96, 165, 250, 0.1);
     border-color: rgb(var(--c-sand));
   }
 
@@ -192,17 +191,17 @@
   }
 
   .field::placeholder {
-    color: #94a3b8;
+    color: rgb(var(--c-steel) / 0.72);
   }
 
   .field:focus {
     border-color: rgb(var(--c-sand));
     background-color: rgb(var(--c-ink));
-    box-shadow: 0 0 0 3px rgb(var(--c-sand) / 0.12);
+    box-shadow: 0 0 0 3px rgb(var(--c-sand) / 0.14);
   }
 
   [data-theme='dark'] .field {
-    border-color: rgba(255, 255, 255, 0.15);
+    border-color: rgba(147, 197, 253, 0.18);
   }
 
   [data-theme='dark'] .field:focus {
@@ -223,13 +222,13 @@
     background: linear-gradient(
       to right,
       transparent,
-      rgb(var(--c-sand) / 0.2),
+      rgb(var(--c-sand) / 0.22),
       transparent
     );
   }
 
   [data-theme='dark'] .rule {
-    background: linear-gradient(to right, transparent, rgb(var(--c-sand) / 0.3), transparent);
+    background: linear-gradient(to right, transparent, rgb(var(--c-sand) / 0.32), transparent);
   }
 
   .page-intro {
@@ -290,7 +289,7 @@
     border: 1px solid rgb(var(--c-accent) / 0.38);
     border-radius: 50%;
     background: rgb(var(--c-accent) / 0.1);
-    color: rgb(var(--c-accent));
+    color: rgb(var(--c-sand));
     font-size: 10px;
     letter-spacing: 0.04em;
   }
@@ -338,10 +337,10 @@
     position: relative;
     max-width: 800px;
     padding: 48px;
-    border: 1px solid rgb(var(--c-sand) / 0.15);
+    border: 1px solid rgb(var(--c-sand) / 0.16);
     border-radius: 28px;
-    background: linear-gradient(135deg, rgb(var(--c-ink) / 0.82), rgb(var(--c-navy) / 0.5));
-    box-shadow: 0 28px 80px rgb(0 0 0 / 0.08);
+    background: linear-gradient(135deg, rgb(var(--c-ink) / 0.84), rgb(var(--c-navy) / 0.55));
+    box-shadow: 0 28px 80px rgb(15 23 42 / 0.08);
     backdrop-filter: blur(14px);
   }
 
@@ -360,7 +359,7 @@
     @apply rounded-[22px] border transition duration-300;
     background: linear-gradient(135deg, rgb(var(--c-navy)), rgb(var(--c-ink)));
     border-color: rgb(var(--c-sand) / 0.16);
-    box-shadow: 0 12px 30px rgb(0 0 0 / 0.04);
+    box-shadow: 0 12px 30px rgb(15 23 42 / 0.04);
   }
 
   .contact-page .contact-card-hover:hover {
@@ -369,15 +368,15 @@
   }
 
   .contact-page .contact-icon-badge {
-    border: 1px solid rgb(var(--c-sand) / 0.2);
+    border: 1px solid rgb(var(--c-sand) / 0.22);
     background-color: rgb(var(--c-sand) / 0.08);
     color: rgb(var(--c-sand));
   }
 
   .contact-page .contact-pill {
-    border: 1px solid rgb(var(--c-accent) / 0.28);
+    border: 1px solid rgb(var(--c-accent) / 0.3);
     background-color: rgb(var(--c-accent) / 0.1);
-    color: rgb(var(--c-accent));
+    color: rgb(var(--c-sand));
   }
 
   .contact-page .contact-field {
@@ -393,7 +392,7 @@
 
   .contact-page .contact-field:focus {
     border-color: rgb(var(--c-sand));
-    box-shadow: 0 0 0 3px rgb(var(--c-sand) / 0.12);
+    box-shadow: 0 0 0 3px rgb(var(--c-sand) / 0.14);
   }
 
   .contact-page .contact-submit {
@@ -402,7 +401,7 @@
 
   .contact-page .contact-social-link {
     @apply inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium transition;
-    border-color: rgb(var(--c-sand) / 0.2);
+    border-color: rgb(var(--c-sand) / 0.22);
     background-color: rgb(var(--c-ink));
     color: rgb(var(--c-cream));
   }
@@ -414,7 +413,7 @@
   }
 
   [data-theme='dark'] .contact-page .contact-divider {
-    border-color: rgb(255 255 255 / 0.12);
+    border-color: rgb(147 197 253 / 0.15);
   }
 
   /* Logo theme switching */
@@ -439,10 +438,9 @@
 @layer utilities {
 
   .text-gradient {
-    color: rgb(var(--c-title));
-    background-image: linear-gradient(110deg, rgb(var(--c-sand)), rgb(var(--c-accent)));
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
+    color: rgb(var(--c-sand));
+    background-image: none;
+    -webkit-text-fill-color: currentColor;
   }
 
   .tracking-mega {
@@ -469,7 +467,7 @@
     pointer-events: none;
     opacity: 0.12;
     background-image: radial-gradient(
-      rgba(23, 40, 63, 0.12) 0.5px,
+      rgba(29, 78, 216, 0.12) 0.5px,
       transparent 0.5px
     );
     background-size: 4px 4px;
@@ -477,7 +475,7 @@
 
   [data-theme='dark'] .grain::after {
     background-image: radial-gradient(
-      rgba(255, 255, 255, 0.12) 0.5px,
+      rgba(147, 197, 253, 0.14) 0.5px,
       transparent 0.5px
     );
   }
